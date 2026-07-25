@@ -6,7 +6,6 @@ import com.ferozfaiz.security.dto.UserRegistrationDto;
 import com.ferozfaiz.security.dto.UsernameCheckDto;
 import com.ferozfaiz.security.jwt.dto.TokenResponseDto;
 import com.ferozfaiz.security.jwt.service.JwtService;
-import com.ferozfaiz.security.jwt.util.JwtUtil;
 import com.ferozfaiz.security.user.User;
 import com.ferozfaiz.security.user.UserService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,9 +27,6 @@ import java.util.Map;
 public class AuthenticationController {
     @Autowired
     private AuthenticationManager authenticationManager;
-
-    @Autowired
-    private JwtUtil jwtUtil;
 
     @Autowired
     private UserService userDetailsService;
@@ -140,7 +136,7 @@ public class AuthenticationController {
 
         String username;
         try {
-            username = jwtUtil.getUsernameFromToken(token); // Method to extract username from token
+            username = jwtService.getUsernameFromToken(token);
         } catch (Exception e) {
             return ResponseEntity.status(401).body("Invalid token");
         }
