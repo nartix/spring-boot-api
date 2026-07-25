@@ -94,6 +94,9 @@ management:
       exposure:
         include: health,info,metrics
 
+springdoc:
+  enable-data-rest: false
+
 #logging:
 #  level:
 #    org:
