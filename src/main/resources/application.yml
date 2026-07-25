@@ -95,7 +95,7 @@ management:
         include: health,info,metrics
 
 springdoc:
-  enable-data-rest: false
+  enable-data-rest: true
 
 #logging:
 #  level:
