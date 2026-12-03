@@ -205,3 +205,6 @@ README.html
 *.iml
 .idea
 .exercism
+
+# Local Vault AppRole credentials
+/credentials/

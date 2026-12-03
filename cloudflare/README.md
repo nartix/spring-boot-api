@@ -50,7 +50,7 @@ The sync script loads `../.env` automatically when run from this folder. Already
 
 ## Runtime Environment
 
-The Cloudflare container receives the same runtime values as `docker-compose.prod.yml`:
+The Cloudflare container receives these runtime values for its token-based Vault configuration:
 
 - `SPRING_PROFILES_ACTIVE`
 - `VAULT_ADDRESS`
@@ -135,7 +135,7 @@ The script warns if either value is missing. It will still sync any values it ca
 ## Operational Notes
 
 - No GitHub Actions workflow is included; deployment is manual from this folder.
-- `docker-compose.prod.yml` is intentionally untouched.
+- The OVH `docker-compose.prod.yml` uses AppRole. Cloudflare uses the token-based image entrypoint.
 - `cloudflare/` is ignored by Docker builds through `.dockerignore` so local Wrangler dependencies do not enter the Java image context.
 - The Worker waits up to 120 seconds for Spring Boot to start listening on port `8080`. The default Cloudflare Containers helper waits about 20 seconds, which can be too short for Spring Boot startup with Vault/JPA/Liquibase.
 - `CONTAINER_INSTANCE_COUNT` and `max_instances` are set to `1` because the OAuth authorization service is currently in-memory. Increase them only after auth/session behavior is confirmed for multiple instances.

@@ -25,3 +25,6 @@ k8-*.yml
 README.md
 HELP.md
 cloudflare
+
+# Local Vault AppRole credentials
+credentials/
