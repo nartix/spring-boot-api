@@ -43,3 +43,7 @@ Live Demo: <a href='https://spring-boot-api.ferozfaiz.com/swagger-ui.html' targe
 ## Kubernetes
 
 ![Kubernetes](kubernetes.png)
+
+## OVH deployment
+
+See the [OVH deployment guide](DEPLOYMENT.md) for AppRole credentials, startup checks, and Compose redeploy instructions.

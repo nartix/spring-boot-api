@@ -8,10 +8,23 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: prod
       VAULT_ADDRESS: ${VAULT_ADDRESS:?Set VAULT_ADDRESS in .env}
-      VAULT_TOKEN: ${VAULT_TOKEN:?Set VAULT_TOKEN in .env}
+      SPRING_CLOUD_VAULT_AUTHENTICATION: APPROLE
+      SPRING_CLOUD_VAULT_FAILFAST: "true"
       TIMEZONE: ${TIMEZONE:-UTC}
       TZ: ${TZ:-UTC}
       JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS:--XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError}"
+    entrypoint: ["/bin/sh", "/app/start-with-approle.sh"]
+    volumes:
+      - ./start-with-approle.sh:/app/start-with-approle.sh:ro
+    secrets:
+      - vault-role-id
+      - vault-secret-id
     ports:
       - "${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-19091}:8080"
     stop_grace_period: 30s
+
+secrets:
+  vault-role-id:
+    file: ./credentials/role-id
+  vault-secret-id:
+    file: ./credentials/secret-id
